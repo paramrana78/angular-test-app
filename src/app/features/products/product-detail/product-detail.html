@@ -1,0 +1,86 @@
+<section class="page">
+  <a routerLink="/products" class="back">← Back to products</a>
+
+  @switch (state().status) {
+    @case ('loading') {
+      <app-spinner label="Loading product…" />
+    }
+    @case ('error') {
+      <div class="alert">
+        Product not found. <a routerLink="/products">Return to the list</a>.
+      </div>
+    }
+    @case ('ok') {
+      @if (product(); as p) {
+        <div class="detail card">
+          <div class="gallery">
+            <div class="main-image">
+              <img [src]="p.images[activeImage()] ?? p.thumbnail" [alt]="p.title" />
+            </div>
+            @if (p.images.length > 1) {
+              <div class="thumbs">
+                @for (img of p.images; track img; let i = $index) {
+                  <button
+                    type="button"
+                    class="thumb-btn"
+                    [class.active]="i === activeImage()"
+                    (click)="selectImage(i)"
+                  >
+                    <img [src]="img" [alt]="p.title + ' image ' + (i + 1)" loading="lazy" />
+                  </button>
+                }
+              </div>
+            }
+          </div>
+
+          <div class="info">
+            <div class="info-head">
+              <span class="category">{{ p.category }}</span>
+              <button
+                class="fav"
+                type="button"
+                [class.on]="favorites.isFavorite(p.id)"
+                (click)="favorites.toggle(p.id)"
+              >
+                {{ favorites.isFavorite(p.id) ? '♥ Saved' : '♡ Save' }}
+              </button>
+            </div>
+
+            <h1>{{ p.title }}</h1>
+            @if (p.brand) {
+              <p class="brand">by {{ p.brand }}</p>
+            }
+
+            <div class="rating-row">
+              <app-star-rating [rating]="p.rating" />
+              <span class="stock" [class.low]="p.stock < 20">{{ p.stock }} in stock</span>
+            </div>
+
+            <p class="description">{{ p.description }}</p>
+
+            <div class="pricing">
+              @if (p.discountPercentage > 0) {
+                <span class="now">{{ discountedPrice() | currency: 'USD' }}</span>
+                <span class="was">{{ p.price | currency: 'USD' }}</span>
+                <span class="save badge">Save {{ p.discountPercentage }}%</span>
+              } @else {
+                <span class="now">{{ p.price | currency: 'USD' }}</span>
+              }
+            </div>
+
+            <div class="actions">
+              <button class="btn btn-primary" type="button" (click)="addToCart(p)">
+                {{ cart.has(p.id) ? '＋ Add another' : 'Add to cart' }}
+              </button>
+              @if (cart.has(p.id)) {
+                <a routerLink="/cart" class="btn">In cart ({{ cart.qtyOf(p.id) }}) →</a>
+              } @else {
+                <a [routerLink]="['/products', p.id, 'edit']" class="btn">Edit</a>
+              }
+            </div>
+          </div>
+        </div>
+      }
+    }
+  }
+</section>

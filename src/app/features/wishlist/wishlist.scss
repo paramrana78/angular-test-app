@@ -1,0 +1,22 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 16px;
+}
+
+.empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: var(--text-muted);
+  padding: 56px 24px;
+}
+
+.empty .big {
+  font-size: 2.6rem;
+  margin: 0 0 8px;
+  color: var(--danger);
+}
+
+.empty .btn {
+  margin-top: 16px;
+}

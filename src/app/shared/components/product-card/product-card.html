@@ -1,0 +1,46 @@
+@let p = product();
+
+<article class="card product">
+  <a [routerLink]="['/products', p.id]" class="thumb">
+    <img [src]="p.thumbnail" [alt]="p.title" loading="lazy" />
+    @if (p.discountPercentage > 0) {
+      <span class="badge discount">-{{ p.discountPercentage | number: '1.0-0' }}%</span>
+    }
+  </a>
+  <div class="product-body">
+    <a
+      [routerLink]="['/products', p.id]"
+      class="title"
+      [innerHTML]="p.title | highlight: highlightTerm()"
+    ></a>
+    <p class="desc">{{ p.description | truncate: 70 }}</p>
+    <app-star-rating [rating]="p.rating" />
+    <div class="meta">
+      <span class="price">{{ p.price | currency: 'USD' }}</span>
+      <div class="meta-actions">
+        <button class="qv" type="button" (click)="quickView(p)" title="Quick view">👁</button>
+        <button
+          class="fav"
+          type="button"
+          [class.on]="favorites.isFavorite(p.id)"
+          [attr.aria-pressed]="favorites.isFavorite(p.id)"
+          (click)="favorites.toggle(p.id)"
+          title="Toggle wishlist"
+        >
+          {{ favorites.isFavorite(p.id) ? '♥' : '♡' }}
+        </button>
+        <button
+          class="add-cart"
+          type="button"
+          (click)="addToCart(p)"
+          [title]="cart.has(p.id) ? 'In cart: ' + cart.qtyOf(p.id) : 'Add to cart'"
+        >
+          🛒
+          @if (cart.has(p.id)) {
+            <span class="qty-badge">{{ cart.qtyOf(p.id) }}</span>
+          }
+        </button>
+      </div>
+    </div>
+  </div>
+</article>

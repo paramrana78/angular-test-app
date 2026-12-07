@@ -1,0 +1,52 @@
+@if (isLoading()) {
+  <div class="load-bar" role="progressbar" aria-label="Loading"></div>
+}
+
+<header class="topbar">
+  <div class="container topbar-inner">
+    <a routerLink="/dashboard" class="brand">
+      <span class="brand-mark">◆</span> Catalogue
+    </a>
+
+    <nav class="nav">
+      <a routerLink="/dashboard" routerLinkActive="active">Dashboard</a>
+      <a routerLink="/products" routerLinkActive="active">Products</a>
+    </nav>
+
+    <div class="actions">
+      <a routerLink="/wishlist" routerLinkActive="active" class="fav-pill" title="Wishlist">
+        ♥ <span>{{ favorites.count() }}</span>
+      </a>
+      <a routerLink="/cart" routerLinkActive="active" class="cart-pill" title="Cart">
+        🛒 <span>{{ cart.count() }}</span>
+      </a>
+      <button
+        class="theme-toggle"
+        type="button"
+        (click)="theme.toggle()"
+        [title]="theme.isDark() ? 'Switch to light' : 'Switch to dark'"
+      >
+        {{ theme.isDark() ? '☀︎' : '☾' }}
+      </button>
+
+      @if (auth.isLoggedIn()) {
+        <a routerLink="/account" routerLinkActive="active" class="user-chip" title="Account">
+          <img [src]="auth.user()?.image" [alt]="auth.user()?.firstName" />
+          <span>{{ auth.user()?.firstName }}</span>
+        </a>
+      } @else {
+        <a routerLink="/login" class="btn btn-primary btn-sm">Sign in</a>
+      }
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <router-outlet />
+</main>
+
+<footer class="footer">
+  <div class="container">
+    Built with Angular {{ '22' }} · standalone components, signals &amp; lazy routes · data from DummyJSON
+  </div>
+</footer>

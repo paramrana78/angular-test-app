@@ -1,0 +1,114 @@
+<section class="page">
+  <a routerLink="/products" class="back">← Back to products</a>
+
+  <header class="page-head">
+    <div>
+      <h1>{{ isEdit() ? 'Edit product' : 'New product' }}</h1>
+      <p class="muted">Reactive form with synchronous + custom validation.</p>
+    </div>
+  </header>
+
+  @if (result()) {
+    <div class="alert success">{{ result() }}</div>
+  }
+  @if (failed()) {
+    <div class="alert">Something went wrong saving the product. Please try again.</div>
+  }
+
+  <div class="form-layout">
+    <form class="card" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <div class="field">
+        <label for="title">Title *</label>
+        <input id="title" type="text" formControlName="title" appAutofocus />
+        @if (hasError('title', 'required')) {
+          <small class="err">Title is required.</small>
+        } @else if (hasError('title', 'minlength')) {
+          <small class="err">At least 3 characters.</small>
+        } @else if (hasError('title', 'whitespace')) {
+          <small class="err">Title can’t be blank.</small>
+        }
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="category">Category *</label>
+          <select id="category" formControlName="category">
+            <option value="" disabled>Select…</option>
+            @for (c of categories; track c) {
+              <option [value]="c">{{ c }}</option>
+            }
+          </select>
+          @if (hasError('category', 'required')) {
+            <small class="err">Category is required.</small>
+          }
+        </div>
+
+        <div class="field">
+          <label for="brand">Brand</label>
+          <input id="brand" type="text" formControlName="brand" />
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="price">Price (USD) *</label>
+          <input id="price" type="number" step="0.01" formControlName="price" />
+          @if (hasError('price', 'required')) {
+            <small class="err">Price is required.</small>
+          } @else if (hasError('price', 'min')) {
+            <small class="err">Must be greater than 0.</small>
+          }
+        </div>
+
+        <div class="field">
+          <label for="discount">Discount %</label>
+          <input id="discount" type="number" step="1" formControlName="discountPercentage" />
+          @if (hasError('discountPercentage', 'min') || hasError('discountPercentage', 'max')) {
+            <small class="err">Between 0 and 100.</small>
+          }
+        </div>
+
+        <div class="field">
+          <label for="stock">Stock *</label>
+          <input id="stock" type="number" step="1" formControlName="stock" />
+          @if (hasError('stock', 'min')) {
+            <small class="err">Can’t be negative.</small>
+          }
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="description">Description</label>
+        <textarea id="description" rows="4" formControlName="description"></textarea>
+        @if (hasError('description', 'maxlength')) {
+          <small class="err">Keep it under 500 characters.</small>
+        }
+      </div>
+
+      <div class="form-actions">
+        <button class="btn btn-primary" type="submit" [disabled]="submitting()">
+          {{ submitting() ? 'Saving…' : isEdit() ? 'Update product' : 'Create product' }}
+        </button>
+        <span class="form-state" [class.invalid]="form.invalid">
+          Form is {{ form.valid ? 'valid' : 'invalid' }}
+        </span>
+      </div>
+    </form>
+
+    <aside class="card preview">
+      <h2>Live preview</h2>
+      <dl>
+        <dt>Title</dt>
+        <dd>{{ value().title || '—' }}</dd>
+        <dt>Category</dt>
+        <dd>{{ value().category || '—' }}</dd>
+        <dt>Price</dt>
+        <dd>{{ (value().price || 0) | currency: 'USD' }}</dd>
+        <dt>Net (after discount)</dt>
+        <dd>{{ netPrice() | currency: 'USD' }}</dd>
+        <dt>Stock</dt>
+        <dd>{{ value().stock ?? 0 }}</dd>
+      </dl>
+    </aside>
+  </div>
+</section>

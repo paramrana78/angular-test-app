@@ -1,0 +1,30 @@
+<section class="page">
+  <header class="page-head">
+    <div>
+      <h1>Account</h1>
+      <p class="muted">Protected by an auth route guard.</p>
+    </div>
+    <button class="btn" type="button" (click)="logout()">Log out</button>
+  </header>
+
+  @if (user(); as u) {
+    <div class="card profile">
+      <img class="avatar" [src]="u.image" [alt]="u.firstName" />
+      <div class="profile-info">
+        <h2>{{ u.firstName }} {{ u.lastName }}</h2>
+        <p class="muted">&#64;{{ u.username }} · {{ u.email }}</p>
+      </div>
+    </div>
+
+    <div class="stat-grid">
+      <a routerLink="/wishlist" class="card stat">
+        <span class="stat-label">Wishlist</span>
+        <span class="stat-value">{{ favorites.count() }}</span>
+      </a>
+      <a routerLink="/cart" class="card stat">
+        <span class="stat-label">Cart items</span>
+        <span class="stat-value">{{ cart.count() }}</span>
+      </a>
+    </div>
+  }
+</section>

@@ -1,0 +1,82 @@
+<section class="page">
+  <header class="page-head">
+    <div>
+      <h1>Products</h1>
+      <p class="muted">
+        {{ resultCount() }} result{{ resultCount() === 1 ? '' : 's' }}
+        @if (onlyFavorites()) { · favorites only }
+      </p>
+    </div>
+    <a routerLink="/products/new" class="btn btn-primary">+ New product</a>
+  </header>
+
+  <div class="toolbar card">
+    <input
+      class="search"
+      type="search"
+      placeholder="Search title, brand, category…"
+      appAutofocus
+      [value]="searchInput()"
+      (input)="onSearch($any($event.target).value)"
+    />
+
+    <select class="select" [ngModel]="category()" (ngModelChange)="setCategory($event)">
+      @for (c of categories(); track c) {
+        <option [value]="c">{{ c === 'all' ? 'All categories' : c }}</option>
+      }
+    </select>
+
+    <select class="select" [ngModel]="sortKey()" (ngModelChange)="setSort($event)">
+      <option value="rating">Rating</option>
+      <option value="price">Price</option>
+      <option value="title">Title</option>
+      <option value="stock">Stock</option>
+    </select>
+
+    <button class="btn" type="button" (click)="toggleDir()" [title]="'Sort ' + sortDir()">
+      {{ sortDir() === 'asc' ? '↑ Asc' : '↓ Desc' }}
+    </button>
+
+    <button
+      class="btn"
+      type="button"
+      [class.active]="onlyFavorites()"
+      (click)="toggleFavoritesFilter()"
+    >
+      ♥ Favorites ({{ favorites.count() }})
+    </button>
+  </div>
+
+  @if (loading()) {
+    <app-spinner label="Loading products…" />
+  } @else if (error()) {
+    <div class="alert">Couldn’t load products. Please try again.</div>
+  } @else {
+    <div class="grid">
+      @for (p of pageItems(); track p.id) {
+        <app-product-card [product]="p" [highlightTerm]="search()" />
+      } @empty {
+        <div class="empty card">
+          <p>No products match your filters.</p>
+        </div>
+      }
+    </div>
+
+    @if (totalPages() > 1) {
+      <nav class="pager">
+        <button class="btn" type="button" (click)="prevPage()" [disabled]="currentPage() === 1">
+          ← Prev
+        </button>
+        <span class="page-info">Page {{ currentPage() }} of {{ totalPages() }}</span>
+        <button
+          class="btn"
+          type="button"
+          (click)="nextPage()"
+          [disabled]="currentPage() === totalPages()"
+        >
+          Next →
+        </button>
+      </nav>
+    }
+  }
+</section>

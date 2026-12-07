@@ -1,0 +1,32 @@
+<section class="page">
+  <header class="page-head">
+    <div>
+      <h1>Wishlist</h1>
+      <p class="muted">{{ favorites.count() }} saved item{{ favorites.count() === 1 ? '' : 's' }}</p>
+    </div>
+    <a routerLink="/products" class="btn">Browse products →</a>
+  </header>
+
+  @if (favorites.count() === 0) {
+    <div class="empty card">
+      <p class="big">♡</p>
+      <p>Your wishlist is empty.</p>
+      <p class="muted">Tap the ♥ on any product to save it here.</p>
+      <a routerLink="/products" class="btn btn-primary">Find something to love</a>
+    </div>
+  } @else if (loading()) {
+    <app-spinner label="Loading your wishlist…" />
+  } @else if (error()) {
+    <div class="alert">Couldn’t load your wishlist. Please try again.</div>
+  } @else {
+    <div class="grid">
+      @for (p of items(); track p.id) {
+        <app-product-card [product]="p" />
+      } @empty {
+        <div class="empty card">
+          <p>These items are no longer available.</p>
+        </div>
+      }
+    </div>
+  }
+</section>

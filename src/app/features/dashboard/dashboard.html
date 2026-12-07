@@ -1,0 +1,78 @@
+<section class="page">
+  <header class="page-head">
+    <div>
+      <h1>Dashboard</h1>
+      <p class="muted">Live catalogue metrics from the DummyJSON API.</p>
+    </div>
+    <a routerLink="/products" class="btn btn-primary">Browse products →</a>
+  </header>
+
+  @if (loading()) {
+    <app-spinner label="Crunching the catalogue…" />
+  } @else if (error()) {
+    <div class="alert">Couldn’t load catalogue data. Check your connection and retry.</div>
+  } @else {
+    <div class="stat-grid">
+      <article class="card stat">
+        <span class="stat-label">Products</span>
+        <span class="stat-value">{{ totalProducts() }}</span>
+      </article>
+      <article class="card stat">
+        <span class="stat-label">Avg. price</span>
+        <span class="stat-value">{{ avgPrice() | currency: 'USD' }}</span>
+      </article>
+      <article class="card stat">
+        <span class="stat-label">Avg. rating</span>
+        <span class="stat-value">{{ avgRating() | number: '1.2-2' }}</span>
+      </article>
+      <article class="card stat">
+        <span class="stat-label">Inventory value</span>
+        <span class="stat-value">{{ inventoryValue() | currency: 'USD': 'symbol': '1.0-0' }}</span>
+      </article>
+      <article class="card stat accent">
+        <span class="stat-label">Favorites</span>
+        <span class="stat-value">{{ favorites.count() }}</span>
+      </article>
+    </div>
+
+    <div class="columns">
+      <section class="card panel">
+        <h2>Top rated</h2>
+        <ul class="top-list">
+          @for (p of topRated(); track p.id) {
+            <li>
+              <a [routerLink]="['/products', p.id]" class="top-link">
+                <img [src]="p.thumbnail" [alt]="p.title" loading="lazy" />
+                <span class="top-title">{{ p.title }}</span>
+              </a>
+              <app-star-rating [rating]="p.rating" />
+            </li>
+          }
+        </ul>
+      </section>
+
+      <section class="card panel">
+        <h2>By category</h2>
+        @defer (on viewport) {
+          <ul class="bars">
+            @for (c of categoryStats(); track c.category) {
+              <li>
+                <span class="bar-label">{{ c.category }}</span>
+                <span class="bar-track">
+                  <span class="bar-fill" [style.width.%]="c.share * 100"></span>
+                </span>
+                <span class="bar-count">{{ c.count }}</span>
+              </li>
+            } @empty {
+              <li class="muted">No categories.</li>
+            }
+          </ul>
+        } @placeholder {
+          <p class="muted">Scroll to load the category breakdown…</p>
+        } @loading (minimum 300ms) {
+          <app-spinner label="Building chart…" />
+        }
+      </section>
+    </div>
+  }
+</section>

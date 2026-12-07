@@ -1,0 +1,149 @@
+:host {
+  display: block;
+}
+
+.product {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.product:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
+}
+
+.thumb {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 10;
+  background: var(--surface-2);
+}
+
+.thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.badge.discount {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: var(--danger);
+  color: #fff;
+}
+
+.product-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px;
+  flex: 1;
+}
+
+.title {
+  font-weight: 600;
+  color: inherit;
+  text-decoration: none;
+  line-height: 1.3;
+}
+
+.title:hover {
+  color: var(--accent);
+}
+
+.desc {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  min-height: 2.4em;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 4px;
+}
+
+.price {
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.meta-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.fav {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.25rem;
+  line-height: 1;
+  color: var(--text-muted);
+  transition: transform 0.1s ease, color 0.1s ease;
+}
+
+.fav:hover {
+  transform: scale(1.2);
+}
+
+.fav.on {
+  color: var(--danger);
+}
+
+.qv {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  line-height: 1;
+  padding: 2px;
+  opacity: 0.7;
+  transition: transform 0.1s ease, opacity 0.1s ease;
+}
+
+.qv:hover {
+  transform: scale(1.15);
+  opacity: 1;
+}
+
+.add-cart {
+  position: relative;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.1rem;
+  line-height: 1;
+  padding: 2px;
+  transition: transform 0.1s ease;
+}
+
+.add-cart:hover {
+  transform: scale(1.15);
+}
+
+.qty-badge {
+  position: absolute;
+  top: -6px;
+  right: -8px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.65rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

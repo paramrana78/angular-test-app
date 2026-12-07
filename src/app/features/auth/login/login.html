@@ -1,0 +1,34 @@
+<section class="auth">
+  <div class="card auth-card">
+    <h1>Sign in</h1>
+    <p class="muted">Access your account and checkout.</p>
+
+    @if (error()) {
+      <div class="alert">{{ error() }}</div>
+    }
+
+    <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <div class="field">
+        <label for="username">Username</label>
+        <input id="username" type="text" formControlName="username" appAutofocus autocomplete="username" />
+        @if (form.controls.username.touched && form.controls.username.invalid) {
+          <small class="err">Username is required.</small>
+        }
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <input id="password" type="password" formControlName="password" autocomplete="current-password" />
+        @if (form.controls.password.touched && form.controls.password.invalid) {
+          <small class="err">Password is required.</small>
+        }
+      </div>
+
+      <button class="btn btn-primary full" type="submit" [disabled]="submitting()">
+        {{ submitting() ? 'Signing in…' : 'Sign in' }}
+      </button>
+    </form>
+
+    <p class="demo">Demo account is pre-filled: <code>emilys</code> / <code>emilyspass</code></p>
+  </div>
+</section>
