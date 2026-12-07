@@ -5,6 +5,10 @@ Angular patterns: standalone components, signals, zoneless change detection,
 lazy routing, reactive forms, HTTP interceptors, and Angular CDK. Data comes
 from the public [DummyJSON](https://dummyjson.com) API.
 
+**🔗 Live demo: https://paramrana78.github.io/angular-test-app/**
+
+> Demo login: `emilys` / `emilyspass`
+
 ## Features
 
 - **Dashboard** — live catalogue metrics (computed signals) with a deferred, viewport-loaded category breakdown
@@ -83,6 +87,24 @@ src/app/
   persisted server-side.
 - The CDK overlay stylesheet is registered in `angular.json`; changes to `angular.json` require
   restarting `ng serve`.
+
+## Deployment
+
+The app is deployed to **GitHub Pages** at
+https://paramrana78.github.io/angular-test-app/ via a GitHub Actions workflow
+(`.github/workflows/deploy.yml`). Every push to `main` automatically:
+
+1. installs dependencies and runs a production build with
+   `--base-href "/angular-test-app/"` (required for a project Pages site),
+2. copies `index.html` to `404.html` so client-side routes and refreshes work
+   (GitHub Pages serves `404.html` for unknown paths), and
+3. publishes `dist/angular-test-app/browser` to Pages.
+
+To build for Pages locally:
+
+```bash
+ng build --configuration production --base-href "/angular-test-app/"
+```
 
 ## Possible next steps
 
